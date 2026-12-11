@@ -4,11 +4,21 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flash-log-doctor"
-version = "0.1.0"
+version = "0.1.1"
 description = "Offline diagnosis of embedded boot and flash logs: get the cause and the fix."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Embedded Systems",
+]
+
+[project.urls]
+Homepage = "https://github.com/sinayokotech/flash-log-doctor"
 
 [project.scripts]
 flash-log-doctor = "flash_log_doctor.cli:main"
