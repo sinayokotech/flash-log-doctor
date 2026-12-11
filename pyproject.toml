@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flash-log-doctor"
+version = "0.1.0"
+description = "Offline diagnosis of embedded boot and flash logs: get the cause and the fix."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+flash-log-doctor = "flash_log_doctor.cli:main"
+
+[tool.setuptools]
+packages = ["flash_log_doctor"]
+
+[tool.setuptools.package-data]
+flash_log_doctor = ["rules.toml"]

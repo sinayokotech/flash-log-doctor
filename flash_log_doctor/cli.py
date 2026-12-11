@@ -5,7 +5,7 @@ import re
 import tomllib
 from pathlib import Path
 
-RULES_FILE = Path(__file__).resolve().parent / "rules" / "rules.toml"
+RULES_FILE = Path(__file__).resolve().parent / "rules.toml"
 
 
 def load_rules():
