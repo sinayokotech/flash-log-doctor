@@ -1,0 +1,40 @@
+[[rule]]
+id = "brownout"
+title = "Brownout: the power supply collapses, this is not a code bug"
+confidence = 0.95
+match = 'Brownout detector was triggered'
+fix = [
+  "Use a short, good-quality USB cable plugged directly into the PC (no hub).",
+  "If it happens when Wi-Fi starts, the current peak is too high: power the board from a dedicated 5 V supply.",
+]
+
+[[rule]]
+id = "esptool-no-download-mode"
+title = "The chip never entered download mode"
+confidence = 0.9
+match = 'Timed out waiting for packet header'
+fix = [
+  "Hold BOOT (IO0), press and release EN/RESET, release BOOT, then flash again.",
+  "Try a lower baud rate: -b 115200.",
+  "Check the board's auto-reset circuit (DTR/RTS to EN/IO0).",
+]
+
+[[rule]]
+id = "panic-invalid-pointer"
+title = "CPU panic: invalid memory access (often a NULL or uninitialized pointer)"
+confidence = 0.85
+match = '(Load|Store)Prohibited'
+fix = [
+  "Decode the Backtrace addresses with your .elf (idf.py monitor does it automatically).",
+  "Look for a pointer used before initialization, or an object used after being freed.",
+]
+
+[[rule]]
+id = "task-stack-overflow"
+title = "Stack overflow in a FreeRTOS task"
+confidence = 0.9
+match = 'Stack canary watchpoint triggered'
+fix = [
+  "Increase the stack size of the task named in parentheses (xTaskCreate).",
+  "Move large local arrays to static or heap memory.",
+]
