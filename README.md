@@ -1,5 +1,6 @@
 \# Flash Log Doctor
-
+[![PyPI](https://img.shields.io/pypi/v/flash-log-doctor)](https://pypi.org/project/flash-log-doctor/)
+[![Python](https://img.shields.io/pypi/pyversions/flash-log-doctor)](https://pypi.org/project/flash-log-doctor/)
 
 
 Paste an embedded boot/flash log, get the cause and the fix. Offline, instant, no AI, no account.
@@ -20,19 +21,12 @@ Paste an embedded boot/flash log, get the cause and the fix. Offline, instant, n
 
 
 
-\## Install
+## Install
 
+Requires Python 3.11+.
 
-
-Requires Python 3.11+. No dependencies.
-
-
-
-&#x20;   git clone https://github.com/sinayokotech/flash-log-doctor.git
-
-&#x20;   cd flash-log-doctor
-
-&#x20;   python doctor.py your-log.txt
+    pip install flash-log-doctor
+    flash-log-doctor your-log.txt
 
 
 
